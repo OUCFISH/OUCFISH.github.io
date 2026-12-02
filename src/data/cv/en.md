@@ -1,13 +1,27 @@
 ---
 education:
-  - title: Ph.D. student · Aquaculture
+  - title: M.S. · Hydrobiology
     institution: Ocean University of China
-    period: Present
+    period: 2017 – 2022
     detail: "Research focus: aquatic animal nutrition and feed science"
+  - title: B.S. · Biological Sciences
+    institution: Shanxi Normal University
+    period: 2013 – 2017
+    detail: Bachelor of Science
+positions:
+  - title: Intermediate Bioinformatics Engineer
+    institution: Shanghai Weipu Testing Co., Ltd.
+    period: Dec 2025 – Present
+  - title: Bioinformatics Engineer
+    institution: Shanghai Personal Biotechnology Co., Ltd.
+    period: May 2024 – Nov 2025
+  - title: Bioinformatics Engineer
+    institution: Shanghai Biotree Biotech Co., Ltd.
+    period: Jul 2022 – May 2024
 ---
 
-I am a Ph.D. student at the College of Fisheries, Ocean University of China, working on aquatic animal nutrition and feed science.
+I am currently an Intermediate Bioinformatics Engineer at Shanghai Weipu Testing Co., Ltd., working on bioinformatics data analysis.
 
-My research centres on the nutrient requirements and metabolic regulation of abalone (*Haliotis discus hannai*). I study how dietary amino acids, feed additives, and feeding strategies affect growth performance, protein metabolism, antioxidant and immune capacity, and the ability of animals to cope with environmental challenges such as heat stress.
+From 2017 to 2022, I studied for my master's degree in hydrobiology at Ocean University of China. My research focused on aquatic animal nutrition and feed science, particularly amino acid nutrition, protein metabolism, and heat stress tolerance in abalone (*Haliotis discus hannai*). I also contributed to nutrition studies in rainbow trout and large yellow croaker, including the evaluation of alternative protein sources and functional feed additives. The work was published in *Aquaculture*, *Aquaculture Nutrition*, and *Aquaculture Reports*.
 
-I have also contributed to nutrition studies in rainbow trout and large yellow croaker, including the evaluation of alternative protein sources such as Antarctic krill meal and the application of functional feed additives. My work combines growth trials with analyses of digestion, metabolism, antioxidant status, and immune-related indicators.
+I received my bachelor's degree in biological sciences from Shanxi Normal University in 2017. From 2022, I worked as a bioinformatics engineer at Shanghai Biotree Biotech Co., Ltd. and Shanghai Personal Biotechnology Co., Ltd., before joining Shanghai Weipu Testing Co., Ltd. in December 2025.

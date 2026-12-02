@@ -705,6 +705,16 @@ h3 {
   margin: 8px 0 32px;
 }
 
+.cv-contact {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cv-contact a {
+  font-weight: 600;
+}
+
 .cv-section {
   margin-top: 42px;
 }

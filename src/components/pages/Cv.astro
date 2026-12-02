@@ -25,6 +25,15 @@ const title = `${t.nav.cv} · ${site.name[lang]}`;
   <div class="page-head">
     <h1>{t.nav.cv}</h1>
     <p class="lede">{t.cvIntro}</p>
+    {
+      site.email && (
+        <p class="cv-contact">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <span aria-hidden="true"> · </span>
+          {site.location[lang]}
+        </p>
+      )
+    }
     <div class="cv-actions">
       {hasPdf && <a class="btn btn-primary" href="/cv.pdf" download>{t.downloadPdf}</a>}
       <button class="btn" type="button" onclick="window.print()">{t.print}</button>

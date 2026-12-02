@@ -15,6 +15,13 @@ export const news: NewsItem[] = [
     },
   },
   {
+    date: '2025-12',
+    text: {
+      zh: '加入上海微谱检测有限公司，担任中级生物信息分析工程师。',
+      en: 'Joined Shanghai Weipu Testing Co., Ltd. as an Intermediate Bioinformatics Engineer.',
+    },
+  },
+  {
     date: '2025-01',
     text: {
       zh: '论文《Fasting time after feeding affects the evaluation of metabolic response in abalone》发表于 Aquaculture。',

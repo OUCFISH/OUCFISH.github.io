@@ -15,7 +15,7 @@ export const research: ResearchItem[] = [
     },
     summary: {
       zh: '以鲍鱼（Haliotis discus hannai）为模型，研究日粮氨基酸水平如何影响生长性能、蛋白质代谢与热应激耐受性；同时关注投喂后的采样时间对代谢指标评价的影响。',
-      en: 'Using abalone (Haliotis discus hannai) as a model, I study how dietary amino acid levels shape growth performance, protein metabolism, and heat stress tolerance, and how sampling time after feeding affects the evaluation of metabolic indicators.',
+      en: 'Using abalone (Haliotis discus hannai) as a model, my research has examined how dietary amino acid levels shape growth performance, protein metabolism, and heat stress tolerance, and how sampling time after feeding affects the evaluation of metabolic indicators.',
     },
     tags: {
       zh: ['蛋氨酸', '蛋白质代谢', '热应激', '投喂策略'],
