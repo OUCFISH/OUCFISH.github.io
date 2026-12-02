@@ -1,0 +1,22 @@
+---
+import type { CvEntry } from '../lib/cv';
+
+interface Props {
+  entries: CvEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ul class="timeline">
+  {
+    entries.map((entry) => (
+      <li>
+        <span class="period">{entry.period}</span>
+        <h3>{entry.title}</h3>
+        <span class="institution">{entry.institution}</span>
+        {entry.detail && <p>{entry.detail}</p>}
+      </li>
+    ))
+  }
+</ul>

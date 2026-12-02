@@ -1,0 +1,19 @@
+{
+  "name": "oucfish-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "import:docx": "node scripts/import-docx.mjs",
+    "sync:scholar": "node scripts/sync-scholar.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^5.18.2",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.0"
+  }
+}

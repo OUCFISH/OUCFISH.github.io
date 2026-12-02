@@ -1,0 +1,43 @@
+---
+import type { Lang } from '../data/site';
+import { ui } from '../i18n/ui';
+import { venueDetails, type Publication } from '../lib/publications';
+
+interface Props {
+  pub: Publication;
+  lang: Lang;
+}
+
+const { pub, lang } = Astro.props;
+const t = ui[lang];
+
+const doiUrl = `https://doi.org/${pub.doi}`;
+const scholarUrl = `https://scholar.google.com/scholar?q=${encodeURIComponent(pub.title)}`;
+const details = venueDetails(pub);
+const venueLine = [pub.journal, details, `(${pub.year})`].filter(Boolean).join(', ');
+---
+
+<li class="pub">
+  {pub.featured && <span class="badge">{t.featured}</span>}
+  <h3 class="pub-title">
+    <a href={doiUrl} target="_blank" rel="noopener">{pub.title}</a>
+  </h3>
+  <p class="pub-authors">
+    {
+      pub.authors.map((author, index) => (
+        <Fragment>
+          {index > 0 && ', '}
+          {author === pub.self ? <strong>{author}</strong> : author}
+        </Fragment>
+      ))
+    }
+  </p>
+  <p class="pub-venue"><em>{pub.journal}</em>{details ? `, ${details}` : ''} ({pub.year})</p>
+  <p class="pub-meta">
+    <a href={doiUrl} target="_blank" rel="noopener">DOI</a>
+    <span aria-hidden="true">·</span>
+    <a href={scholarUrl} target="_blank" rel="noopener">Scholar</a>
+    <span aria-hidden="true">·</span>
+    <span>{pub.cites} {t.citations}</span>
+  </p>
+</li>

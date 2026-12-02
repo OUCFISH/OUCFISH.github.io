@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site, type Lang } from '../../data/site';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const title = `${t.nav.contact} · ${site.name[lang]}`;
+---
+
+<BaseLayout lang={lang} title={title} description={t.contactIntro} path="/contact/">
+  <div class="page-head">
+    <h1>{t.nav.contact}</h1>
+    <p class="lede">{t.contactIntro}</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="card">
+      <h2>{t.affiliation}</h2>
+      <p>{site.affiliation[lang]}</p>
+      <p>{site.location[lang]}</p>
+      {
+        site.email && (
+          <p class="contact-email">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+        )
+      }
+    </div>
+
+    <div class="card">
+      <h2>{t.links}</h2>
+      <ul class="link-list">
+        {
+          site.links.map((link) => (
+            <li>
+              <a href={link.url} target="_blank" rel="noopener me">
+                {link.label}
+                <span class="handle">{link.handle || '↗'}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</BaseLayout>

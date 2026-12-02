@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oucfish.github.io/sitemap-index.xml

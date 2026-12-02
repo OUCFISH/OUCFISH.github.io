@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site, type Lang } from '../../data/site';
+import { ui } from '../../i18n/ui';
+import { research } from '../../data/research';
+import { publications } from '../../lib/publications';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const title = `${t.nav.research} · ${site.name[lang]}`;
+
+const items = research.map((item) => ({
+  ...item,
+  relatedPubs: (item.dois ?? [])
+    .map((doi) => publications.find((pub) => pub.doi === doi))
+    .filter((pub): pub is NonNullable<typeof pub> => Boolean(pub)),
+}));
+---
+
+<BaseLayout lang={lang} title={title} description={t.researchIntro} path="/research/">
+  <div class="page-head">
+    <h1>{t.nav.research}</h1>
+    <p class="lede">{t.researchIntro}</p>
+  </div>
+
+  <div class="card-grid">
+    {
+      items.map((item) => (
+        <article class="card research-card">
+          <h2>{item.title[lang]}</h2>
+          <p>{item.summary[lang]}</p>
+          <ul class="tag-list">
+            {item.tags[lang].map((tag) => <li>{tag}</li>)}
+          </ul>
+          {item.relatedPubs.length > 0 && (
+            <p class="related">
+              {t.related}:
+              {item.relatedPubs.map((pub) => (
+                <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener">
+                  {pub.year}
+                </a>
+              ))}
+            </p>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

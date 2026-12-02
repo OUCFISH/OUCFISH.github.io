@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationItem from '../PublicationItem.astro';
+import { site, type Lang } from '../../data/site';
+import { ui } from '../../i18n/ui';
+import { pathFor } from '../../lib/paths';
+import { publications } from '../../lib/publications';
+import { news } from '../../data/news';
+import metrics from '../../data/metrics.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const featured = publications.filter((pub) => pub.featured).slice(0, 3);
+const title =
+  lang === 'zh'
+    ? `${site.name.zh} · ${site.role.zh}`
+    : `${site.name.en} · ${site.role.en}`;
+---
+
+<BaseLayout lang={lang} title={title} description={site.tagline[lang]} path="/">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">{site.role[lang]} · {site.affiliationShort[lang]}</p>
+      <h1 class="hero-name">{site.name[lang]}</h1>
+      <p class="lede">{site.tagline[lang]}</p>
+      <ul class="chips" aria-label={t.researchInterests}>
+        {site.interests[lang].map((interest) => <li>{interest}</li>)}
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={pathFor(lang, '/cv/')}>{t.nav.cv}</a>
+        <a class="btn" href={site.links[0].url} target="_blank" rel="noopener">
+          Google Scholar
+        </a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img
+        class="portrait"
+        src={site.photo}
+        alt={site.name[lang]}
+        width="260"
+        height="260"
+      />
+    </div>
+  </section>
+
+  <div class="metrics">
+    <div class="metric">
+      <strong>{metrics.citations}</strong>
+      <span>{t.citations}</span>
+    </div>
+    <div class="metric">
+      <strong>{metrics.hIndex}</strong>
+      <span>{t.hIndex}</span>
+    </div>
+    <div class="metric">
+      <strong>{publications.length}</strong>
+      <span>{t.papers}</span>
+    </div>
+  </div>
+  <p class="source-note">{t.scholarNote} {metrics.updated}</p>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>{t.selectedPublications}</h2>
+      <a class="text-link" href={pathFor(lang, '/publications/')}>
+        {t.allPublicationsLink} →
+      </a>
+    </div>
+    <ol class="pub-list">
+      {featured.map((pub) => <PublicationItem pub={pub} lang={lang} />)}
+    </ol>
+  </section>
+
+  <section class="section split">
+    <div>
+      <h2>{t.news}</h2>
+      <ul class="news-list">
+        {
+          news.map((item) => (
+            <li>
+              <time datetime={item.date}>{item.date}</time>
+              <div>
+                {item.href ? (
+                  <a href={item.href} target="_blank" rel="noopener">
+                    {item.text[lang]}
+                  </a>
+                ) : (
+                  item.text[lang]
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <aside class="card">
+      <h2>{t.elsewhere}</h2>
+      <ul class="link-list">
+        {
+          site.links.map((link) => (
+            <li>
+              <a href={link.url} target="_blank" rel="noopener me">
+                {link.label}
+                <span class="handle">{link.handle || '↗'}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </aside>
+  </section>
+</BaseLayout>

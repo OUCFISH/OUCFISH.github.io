@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Timeline from '../Timeline.astro';
+import { site, type Lang } from '../../data/site';
+import { ui } from '../../i18n/ui';
+import { getCv } from '../../lib/cv';
+import { pathFor } from '../../lib/paths';
+import { publications } from '../../lib/publications';
+import metrics from '../../data/metrics.json';
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const cv = getCv(lang);
+const hasPdf = fs.existsSync(path.join(process.cwd(), 'public', 'cv.pdf'));
+const title = `${t.nav.cv} · ${site.name[lang]}`;
+---
+
+<BaseLayout lang={lang} title={title} description={t.cvIntro} path="/cv/">
+  <div class="page-head">
+    <h1>{t.nav.cv}</h1>
+    <p class="lede">{t.cvIntro}</p>
+    <div class="cv-actions">
+      {hasPdf && <a class="btn btn-primary" href="/cv.pdf" download>{t.downloadPdf}</a>}
+      <button class="btn" type="button" onclick="window.print()">{t.print}</button>
+    </div>
+  </div>
+
+  <article class="cv">
+    <div class="prose" set:html={cv.html} />
+
+    <section class="cv-section">
+      <h2>{t.researchInterests}</h2>
+      <ul class="tag-list">
+        {site.interests[lang].map((interest) => <li>{interest}</li>)}
+      </ul>
+    </section>
+
+    {
+      cv.education.length > 0 && (
+        <section class="cv-section">
+          <h2>{t.education}</h2>
+          <Timeline entries={cv.education} />
+        </section>
+      )
+    }
+
+    {
+      cv.positions.length > 0 && (
+        <section class="cv-section">
+          <h2>{t.positions}</h2>
+          <Timeline entries={cv.positions} />
+        </section>
+      )
+    }
+
+    {
+      cv.awards.length > 0 && (
+        <section class="cv-section">
+          <h2>{t.awards}</h2>
+          <Timeline entries={cv.awards} />
+        </section>
+      )
+    }
+
+    {
+      cv.service.length > 0 && (
+        <section class="cv-section">
+          <h2>{t.service}</h2>
+          <Timeline entries={cv.service} />
+        </section>
+      )
+    }
+
+    <section class="cv-section">
+      <h2>{t.nav.publications}</h2>
+      <p class="cv-links">
+        <a href={pathFor(lang, '/publications/')}>{t.allPublications} ({publications.length})</a>
+        <span aria-hidden="true"> · </span>
+        <a href={site.links[0].url} target="_blank" rel="noopener">Google Scholar</a>
+      </p>
+      <p class="source-note">
+        {metrics.citations} {t.citations} · {t.hIndex} {metrics.hIndex} · {t.i10} {metrics.i10}
+      </p>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/ui';
+
+const zh = ui.zh;
+const en = ui.en;
+---
+
+<BaseLayout lang="zh" title="404" description={zh.notFoundText} path="/404/">
+  <section class="notfound">
+    <h1>404</h1>
+    <p>{zh.notFoundTitle} / {en.notFoundTitle}</p>
+    <p>{zh.notFoundText}</p>
+    <p>{en.notFoundText}</p>
+    <a class="btn btn-primary" href="/">{zh.backHome}</a>
+  </section>
+</BaseLayout>

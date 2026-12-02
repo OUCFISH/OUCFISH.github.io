@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PublicationItem from '../PublicationItem.astro';
+import { site, type Lang } from '../../data/site';
+import { ui } from '../../i18n/ui';
+import { publications } from '../../lib/publications';
+import metrics from '../../data/metrics.json';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const years = [...new Set(publications.map((pub) => pub.year))].sort((a, b) => b - a);
+const title = `${t.nav.publications} · ${site.name[lang]}`;
+---
+
+<BaseLayout lang={lang} title={title} description={t.pubsIntro} path="/publications/">
+  <div class="page-head">
+    <h1>{t.nav.publications}</h1>
+    <p class="lede">{t.pubsIntro}</p>
+    <p class="source-note">
+      {metrics.citations} {t.citations} · {t.hIndex} {metrics.hIndex} ·
+      <a href={site.links[0].url} target="_blank" rel="noopener">Google Scholar</a>
+    </p>
+  </div>
+
+  {
+    years.map((year) => (
+      <section class="pub-year">
+        <h2>{year}</h2>
+        <ol class="pub-list">
+          {publications
+            .filter((pub) => pub.year === year)
+            .map((pub) => (
+              <PublicationItem pub={pub} lang={lang} />
+            ))}
+        </ol>
+      </section>
+    ))
+  }
+</BaseLayout>
